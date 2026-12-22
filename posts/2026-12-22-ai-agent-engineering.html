@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 공부 노트 — 매일 한 편</title>
+<style>
+  :root{--bg:#f7f7fb;--card:#fff;--text:#1c1c28;--muted:#6b6b7d;--accent:#6c4bd8;--accent-soft:#efeaff;--ok:#1a9e54;--ok-bg:#e6f7ec;--bad:#d83a3a;--bad-bg:#fdecec;--border:#e4e4ee}
+  @media (prefers-color-scheme:dark){:root{--bg:#14141c;--card:#1e1e2a;--text:#eeeef4;--muted:#a2a2b5;--accent:#a58bff;--accent-soft:#2c2547;--ok:#3ecf7c;--ok-bg:#14301f;--bad:#ff7a7a;--bad-bg:#3a1a1a;--border:#33334a}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+  header{margin-bottom:8px}
+  .kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.08em}
+  h1{font-size:27px;line-height:1.35;margin:6px 0 4px}
+  .date{color:var(--muted);font-size:14px}
+  .levels{display:flex;gap:8px;margin:22px 0 16px;flex-wrap:wrap}
+  .levels button{flex:1;min-width:100px;padding:12px 8px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);font-size:15px;font-weight:600;cursor:pointer}
+  .levels button small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+  .levels button.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .levels button.active small{color:var(--accent)}
+  section.level{display:none;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px 22px}
+  section.level.show{display:block}
+  section.level h2{font-size:18px;margin:22px 0 8px}
+  section.level h2:first-child{margin-top:0}
+  section.level p{margin:8px 0}
+  .callout{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:16px 0}
+  .quiz{margin-top:34px}
+  .quiz h2{font-size:21px}
+  .q{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 22px;margin:14px 0}
+  .q .qt{font-weight:700;margin-bottom:12px}
+  .q .opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:1.5px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-size:15px;cursor:pointer}
+  .q .opt:hover{border-color:var(--accent)}
+  .q .opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+  .q .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .q .opt:disabled{cursor:default;opacity:.85}
+  .q .explain{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);font-size:14.5px}
+  .q .explain.show{display:block}
+  .score{position:sticky;bottom:14px;background:var(--accent);color:#fff;border-radius:16px;padding:14px 18px;font-weight:700;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18);display:none}
+  .score.show{display:block}
+  footer{color:var(--muted);font-size:13.5px;margin-top:36px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">AI 공부 노트 · 매일 한 편</div>
+    <h1>AI 에이전트 엔지니어링<br>— LLM에 도구를 붙이는 것만으로는 부족한 이유</h1>
+    <div class="date">2026년 12월 22일 · 원본: @qa_map의 AI 에이전트 로드맵 게시물</div>
+  </header>
+
+  <div class="levels" role="tablist">
+    <button data-level="easy" class="active">극초보<small>비유로 이해하기</small></button>
+    <button data-level="mid">중급<small>개념과 구조</small></button>
+    <button data-level="hard">고급<small>설계와 트레이드오프</small></button>
+  </div>
+
+  <section class="level show" id="easy">
+    <h2>한 문장으로 말하면</h2>
+    <p>AI 에이전트는 "질문에 답만 하는 AI"가 아니라, <b>일을 맡으면 스스로 단계별로 처리해서 결과물까지 만들어 오는 AI</b>예요.</p>
+    <h2>왜 나왔을까요?</h2>
+    <p>챗봇에게 "다음 주 회의 자료 만들어줘"라고 하면 글은 써주지만, 실제 파일 찾고, 일정 확인하고, 표 만들고, 메일 보내는 건 사람이 해야 했어요. 답은 주는데 <b>일은 안 끝나는</b> 거죠.</p>
+    <div class="callout">비유하자면, 기존 챗봇은 "상담원"이고 에이전트는 "비서"예요. 상담원은 알려만 주지만, 비서는 직접 처리하고 보고까지 합니다.</div>
+    <h2>기존에는 뭐가 불편했나요?</h2>
+    <p>① 한 번 물어봐서는 일이 안 끝나고 사람이 계속 중간에 끼어야 했어요. ② 중간에 뭔가 실패하면 AI가 스스로 다른 방법을 찾지 못했어요. ③ 잘하고 있는지 확인할 방법도 마땅치 않았어요.</p>
+    <h2>그래서 어떻게 해결하나요?</h2>
+    <p>에이전트는 일을 작은 단계로 나눠서, <b>생각하고 → 실행하고 → 결과를 확인하고</b>를 반복해요. 검색도 하고, 계산도 하고, 파일도 만들 수 있는 "도구"를 쥐여주고, 틀리면 다시 시도하게 설계하는 거예요. 중요한 일(메일 발송, 결제 같은 것)은 사람에게 먼저 물어보게 막아둡니다.</p>
+    <h2>어디에 쓰이나요?</h2>
+    <p>코드를 고치고 테스트까지 돌리는 개발 도우미, 자료를 모아 보고서를 만드는 업무 비서, 주문 조회부터 환불 안내까지 처리하는 고객 상담 같은 곳에 쓰여요. 지금 이 공부 노트를 매일 정리해 보내주는 것도 에이전트가 하는 일이에요.</p>
+    <div class="callout"><b>오늘의 한 줄:</b> 에이전트의 핵심은 더 똑똑한 AI가 아니라, 실패해도 다시 시도하고 사람이 확인할 수 있게 만든 설계예요.</div>
+  </section>
+
+  <section class="level" id="mid">
+    <h2>왜 나왔나</h2>
+    <p>초기 LLM 애플리케이션은 단일 호출(single-turn) 중심이었습니다. 요약·번역·질의응답에는 충분했지만, 실제 업무는 검색 → 판단 → 도구 호출 → 검증으로 이어지는 다단계 프로세스입니다. 이 루프를 모델이 주도하게 만든 것이 에이전트이며, 원본 로드맵은 이를 11개 역량 영역·77개 학습 주제로 나눕니다.</p>
+    <h2>기존의 불편함</h2>
+    <p>① <b>작업 미완결</b>: 외부 시스템 접근이 필요하면 사람이 오케스트레이터 역할을 해야 했습니다. ② <b>실패 복구 부재</b>: 고정된 체인(chain)은 도구 오류나 예상 밖 입력에서 그대로 깨졌습니다. ③ <b>품질 측정 불가</b>: 프롬프트 변경의 효과를 정량 비교할 방법이 없었습니다.</p>
+    <h2>핵심 개선 방식</h2>
+    <p><b>계획과 루프(ReAct)</b>: 목표를 검증 가능한 형태로 정의하고 "추론 → 행동 → 관찰"을 반복하며 경로를 수정합니다.</p>
+    <p><b>도구 설계</b>: 도구 이름·설명·오류 메시지를 모델 친화적으로 설계하는 것이 정확도를 좌우합니다.</p>
+    <p><b>컨텍스트 엔지니어링</b>: 모든 정보를 넣는 대신 필요한 것만 선별하고, 나머지는 RAG 등 외부 메모리에서 조회합니다.</p>
+    <p><b>평가와 관측</b>: 골든 셋 기반 evals로 변경 전후를 비교하고, 트레이스로 실패 지점을 추적합니다.</p>
+    <p><b>가드레일</b>: 권한 범위, 승인 절차(human-in-the-loop), 비용·지연 관리를 설계에 포함합니다.</p>
+    <h2>실제 활용과 사례</h2>
+    <p>코딩 에이전트(탐색→수정→테스트→재수정 루프), 업무 자동화(문서·메일·일정 통합), 고객 지원(조회·정책 확인·티켓 발행), 데이터 분석(쿼리 작성·실행·해석)이 대표적입니다. 공통점은 산출물이 "답변"이 아니라 "완료된 작업"이라는 점입니다.</p>
+    <div class="callout"><b>오늘의 한 줄:</b> 신뢰성은 모델 성능이 아니라 시스템 설계에서 나온다.</div>
+  </section>
+
+  <section class="level" id="hard">
+    <h2>문제 정의</h2>
+    <p>에이전트 엔지니어링의 본질은 확률적 컴포넌트(LLM)를 결정적 시스템 안에 넣어 <b>신뢰성·비용·지연의 트레이드오프</b>를 관리하는 일입니다. 원본 로드맵의 11개 영역은 결국 이 세 축의 설계 공간을 나눈 것입니다.</p>
+    <h2>설계 판단 지점</h2>
+    <p><b>워크플로 vs 에이전트</b>: 경로를 미리 알 수 있으면 결정적 워크플로가 싸고 안정적입니다. 에이전트(모델 주도 루프)는 경로가 입력에 따라 달라질 때만 정당화됩니다. 멀티 에이전트는 컨텍스트 분리·병렬화가 필요할 때만, 조정 오버헤드를 감수하고 도입합니다.</p>
+    <p><b>컨텍스트 예산</b>: 컨텍스트 윈도우는 공짜가 아닙니다. 토큰 비용, 지연, 그리고 긴 컨텍스트에서의 주의 분산(lost-in-the-middle)을 고려해, 압축·요약·선택적 주입·외부 메모리(RAG, 파일시스템) 사이의 배분이 핵심 설계 변수가 됩니다.</p>
+    <p><b>도구 인터페이스</b>: 도구는 API가 아니라 모델을 위한 UX입니다. 파라미터를 줄이고, 오류를 복구 가능한 형태로 반환하고, 멱등성을 보장하는 설계가 재시도 루프의 안정성을 결정합니다.</p>
+    <p><b>평가 체계</b>: 오프라인 골든 셋, 온라인 트레이스 기반 채점, LLM-as-judge의 편향 관리까지, eval 없이는 프롬프트·모델 교체가 도박이 됩니다. 특히 "작업 완료율"과 "단계 효율"을 분리해 측정해야 합니다.</p>
+    <p><b>권한과 가드레일</b>: 최소 권한 원칙, 되돌릴 수 없는 행동에 대한 승인 게이트, 프롬프트 인젝션에 대한 입력 격리(외부 콘텐츠는 데이터이지 지시가 아님)가 프로덕션 에이전트의 필수 요건입니다.</p>
+    <h2>사례로 보는 검증</h2>
+    <p>코딩 에이전트는 테스트라는 강력한 검증 신호가 있어 에이전트 루프가 가장 먼저 성숙한 영역입니다. 반대로 검증 신호가 약한 영역(상담, 문서 작성)은 사람 승인 게이트와 보수적 권한 설계로 보완합니다. 즉, <b>검증 가능성의 강도가 자율성의 상한을 결정</b>합니다.</p>
+    <div class="callout"><b>오늘의 한 줄:</b> 자율성은 검증 가능성만큼만 허용하라. 그 경계를 설계하는 것이 에이전트 엔지니어링이다.</div>
+  </section>
+
+  <div class="quiz">
+    <h2>퀴즈 — 제대로 이해했는지 확인</h2>
+    <div id="quiz"></div>
+    <div class="score" id="score"></div>
+  </div>
+
+  <footer>
+    원본 게시물: <a href="https://www.instagram.com/reel/DhPD-jkydnc/" target="_blank" rel="noopener">@qa_map — 11 Essential Skills to Build AI Agents</a><br>
+    인스타그램에 저장해 둔 AI/LLM 게시물을 매일 한 편씩 골라 정리합니다.
+  </footer>
+</div>
+
+<script>
+const QUESTIONS=[
+ {q:"AI 에이전트와 기존 챗봇의 가장 큰 차이는 무엇인가요?",
+  opts:["에이전트가 더 큰 모델을 쓴다","에이전트는 답변이 아니라 작업 완료를 목표로 한다","에이전트는 인터넷이 필요 없다","에이전트는 항상 정답을 낸다"],
+  ans:1, why:"에이전트의 목표는 '답변'이 아니라 검색·도구 호출·검증까지 거쳐 '완료된 작업'을 만드는 것입니다."},
+ {q:"ReAct 루프의 올바른 순서는?",
+  opts:["실행 → 생각 → 관찰","관찰 → 실행 → 생각","생각 → 행동 → 관찰","생각 → 관찰 → 행동"],
+  ans:2, why:"추론(생각)하고, 도구를 호출(행동)하고, 결과를 확인(관찰)한 뒤 다음 단계를 정합니다."},
+ {q:"컨텍스트 엔지니어링이 필요한 이유로 가장 적절한 것은?",
+  opts:["컨텍스트가 길수록 무조건 정확해져서","필요한 정보만 골라 넣어야 비용과 정확도를 함께 잡을 수 있어서","모델이 긴 글을 읽지 못해서","저장 공간이 부족해서"],
+  ans:1, why:"전부 넣으면 비용·지연이 늘고 주의가 분산됩니다. 선별과 외부 메모리 조회가 핵심입니다."},
+ {q:"메일 발송·결제처럼 되돌리기 어려운 행동은 어떻게 설계해야 하나요?",
+  opts:["속도를 위해 자동 실행","로그만 남기고 실행","사람 승인 절차를 거치게 한다","모델에게 두 번 물어본다"],
+  ans:2, why:"Human-in-the-loop, 즉 사람 승인 게이트가 가드레일의 핵심입니다."},
+ {q:"고급 관점에서, 에이전트에게 허용할 자율성의 상한을 결정하는 것은?",
+  opts:["모델의 파라미터 수","검증 가능성의 강도","컨텍스트 윈도우 크기","도구의 개수"],
+  ans:1, why:"테스트처럼 결과를 검증할 수 있는 영역일수록 더 큰 자율성을 안전하게 허용할 수 있습니다."}
+];
+let answered=0, correct=0;
+const quizEl=document.getElementById('quiz');
+QUESTIONS.forEach((item,qi)=>{
+  const box=document.createElement('div');box.className='q';
+  const qt=document.createElement('div');qt.className='qt';qt.textContent=(qi+1)+'. '+item.q;box.appendChild(qt);
+  const explain=document.createElement('div');explain.className='explain';
+  item.opts.forEach((opt,oi)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=opt;
+    b.onclick=()=>{
+      [...box.querySelectorAll('.opt')].forEach(x=>x.disabled=true);
+      const ok=oi===item.ans;
+      b.classList.add(ok?'correct':'wrong');
+      if(!ok) box.querySelectorAll('.opt')[item.ans].classList.add('correct');
+      explain.textContent=(ok?'정답! ':'아쉬워요. ')+item.why;
+      explain.classList.add('show');
+      answered++; if(ok)correct++;
+      if(answered===QUESTIONS.length){
+        const s=document.getElementById('score');
+        s.textContent='결과: '+QUESTIONS.length+'문제 중 '+correct+'개 정답'+(correct===QUESTIONS.length?' — 완벽해요!':correct>=3?' — 잘 이해하셨어요.':' — 위 설명을 한 번 더 읽어보세요.');
+        s.classList.add('show');
+      }
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(explain);
+  quizEl.appendChild(box);
+});
+document.querySelectorAll('.levels button').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('.levels button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('section.level').forEach(s=>s.classList.remove('show'));
+    document.getElementById(btn.dataset.level).classList.add('show');
+  };
+});
+</script>
+</body>
+</html>
